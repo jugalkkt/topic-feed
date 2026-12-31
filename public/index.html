@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic feed</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Topic feed</h1>
+    <form id="form">
+      <label for="topics">Keywords or tags, separated by commas</label>
+      <div class="row">
+        <input id="topics" type="search" placeholder="latest AI updates, #robotics" maxlength="200" autocomplete="off">
+        <button type="submit" class="primary">Show feed</button>
+      </div>
+    </form>
+  </header>
+  <main>
+    <div id="status" role="status">Enter a topic to see recent posts and videos about it.</div>
+    <button type="button" id="retry" hidden>Try again</button>
+    <div id="feed"></div>
+  </main>
+  <footer>
+    Content belongs to its creators on YouTube, Bluesky and Mastodon. This page uses YouTube API Services:
+    <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> ·
+    <a href="https://policies.google.com/privacy">Google Privacy Policy</a>
+  </footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
