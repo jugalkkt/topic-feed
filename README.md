@@ -3,6 +3,8 @@
 Enter keywords or tags and scroll one feed of real, recent content from YouTube,
 Bluesky and Mastodon.
 
+**Live app:** https://topic-feed-chi.vercel.app
+
 ## Run it
 Needs [Node.js](https://nodejs.org) 20.12 or newer and an internet connection. There is nothing to install.
 
