@@ -1,8 +1,8 @@
+// Runs the app on your own computer: serves the page and the feed endpoint.
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { parseTopics, UserError } from './lib/topics.js';
-import { getFeed } from './lib/feed.js';
+import feed from './api/feed.js';
 
 const FILES = {
   '/': ['index.html', 'text/html'],
@@ -11,26 +11,16 @@ const FILES = {
 };
 
 export const server = http.createServer(async (request, response) => {
-  const send = (status, type, content) => {
-    response.writeHead(status, { 'Content-Type': `${type}; charset=utf-8` });
-    response.end(content);
-  };
-  try {
-    const [path, query] = request.url.split('?');
-    if (request.method === 'GET' && path === '/api/feed') {
-      const { topics, dropped } = parseTopics(new URLSearchParams(query).get('q') ?? '');
-      return send(200, 'application/json', JSON.stringify({ topics, dropped, ...(await getFeed(topics)) }));
-    }
-    if (request.method === 'GET' && Object.hasOwn(FILES, path)) {
-      const [file, type] = FILES[path];
-      return send(200, type, await readFile(new URL(`./public/${file}`, import.meta.url)));
-    }
-    throw new UserError(404, 'Not found.');
-  } catch (error) {
-    if (!(error instanceof UserError)) console.error(error);
-    const message = error instanceof UserError ? error.message : 'Something went wrong on our side. Please try again.';
-    send(error.status || 500, 'application/json', JSON.stringify({ error: message }));
+  const path = request.url.split('?')[0];
+  if (request.method === 'GET' && path === '/api/feed') return feed(request, response);
+  if (request.method === 'GET' && Object.hasOwn(FILES, path)) {
+    const [file, type] = FILES[path];
+    const content = await readFile(new URL(`./public/${file}`, import.meta.url));
+    response.writeHead(200, { 'Content-Type': `${type}; charset=utf-8` });
+    return response.end(content);
   }
+  response.writeHead(404, { 'Content-Type': 'text/plain' });
+  response.end('Not found.');
 });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

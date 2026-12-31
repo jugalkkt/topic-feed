@@ -34,7 +34,8 @@ Run the tests with `npm test`. They use canned replies. The app itself has no sa
 ## How it works
 | File | Job |
 |---|---|
-| `server.js` | Serves the page and one endpoint, `/api/feed?q=...` |
+| `server.js` | Runs the app on your computer: the page and the endpoint |
+| `api/feed.js` | The one endpoint, `/api/feed?q=...`. Vercel runs this file directly |
 | `lib/topics.js` | Turns the typed text into up to four keywords |
 | `lib/sources.js` | One function per platform; each returns items in the same shape |
 | `lib/feed.js` | Caching, failures, and mixing the platforms into one feed |

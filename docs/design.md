@@ -13,9 +13,9 @@ tags and scroll one feed of real, recent posts and videos from several platforms
 | Instagram, Facebook, Reddit | Left out. Reddit refused keyless requests. Scraping Meta's sites would mean bypassing access restrictions. |
 
 ## Flow
-    browser -> GET /api/feed?q=... -> server.js
-      server.js -> lib/topics.js     (text -> up to 4 keywords)
-      server.js -> lib/feed.js       (cache, failures, mixing)
+    browser -> GET /api/feed?q=... -> api/feed.js   (through server.js when run locally)
+      api/feed.js -> lib/topics.js     (text -> up to 4 keywords)
+      api/feed.js -> lib/feed.js       (cache, failures, mixing)
         lib/feed.js -> lib/sources.js  (one function per platform -> items)
     browser <- JSON: items, plus the status of each platform
 
@@ -36,7 +36,7 @@ A `linked-video` (Bluesky) shows a play button and opens the original.
 - **YouTube: most relevant videos of the last 7 days, one search per keyword.** One
   combined search would save the daily limit, but in testing "photography, football"
   returned only football.
-- **10-minute cache.** If a platform fails, use its older copy and say so. If there
+- **10-minute cache**, in memory and, on Vercel, in its shared cache. If a platform fails, use its older copy and say so. If there
   is none, show the other platforms and name the missing one. Never invented posts.
 - **The topic is kept in the page address** (`/?q=chess`), so a reload keeps it. A
   first visit starts empty.
