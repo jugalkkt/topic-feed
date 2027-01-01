@@ -5,6 +5,10 @@ Bluesky and Mastodon.
 
 **Live app:** https://topic-feed-chi.vercel.app
 
+**Demo (46 seconds, no sound):** click the picture to watch.
+
+[![Watch the demo video](demo/preview.jpg)](https://github.com/jugalkkt/topic-feed/blob/main/demo/topic-feed-demo.mp4)
+
 ## Run it
 Needs [Node.js](https://nodejs.org) 20.12 or newer and an internet connection. There is nothing to install.
 
