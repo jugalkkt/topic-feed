@@ -7,7 +7,7 @@ Bluesky and Mastodon.
 
 **Demo (46 seconds, no sound):** click the picture to watch.
 
-[![Watch the demo video](demo/preview.jpg)](https://github.com/jugalkkt/topic-feed/blob/main/demo/topic-feed-demo.mp4)
+[![Watch the demo video](docs/demo-preview.jpg)](https://topic-feed-chi.vercel.app/demo.mp4)
 
 ## Run it
 Needs [Node.js](https://nodejs.org) 20.12 or newer and an internet connection. There is nothing to install.
